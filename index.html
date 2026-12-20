@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Meridian — a libre, independent news platform covering global affairs, investigations, technology, and culture. No advertisers. No state funding." />
+  <title>Meridian — Libre Independent Journalism</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23121214'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23eceae4' stroke-width='2'/%3E%3Cpath d='M16 5v22M7 16h18' stroke='%23e05a3a' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Utility / Masthead -->
+  <header class="site-header" id="top">
+    <div class="container header-top">
+      <div class="edition-meta">
+        <span class="edition-dot" aria-hidden="true"></span>
+        <span id="edition-date" class="mono">SUNDAY, DECEMBER 20, 2026</span>
+        <span class="meta-divider" aria-hidden="true">/</span>
+        <span class="mono muted">ISSUE № 0418</span>
+      </div>
+
+      <a href="#top" class="brand-lockup" aria-label="Meridian home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+          <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <ellipse cx="16" cy="16" rx="5.5" ry="12.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+          <line x1="3.5" y1="16" x2="28.5" y2="16" stroke="var(--accent)" stroke-width="1.8" />
+          <circle cx="16" cy="16" r="2.2" fill="var(--accent)" />
+        </svg>
+        <span class="brand-wordmark">MERIDIAN</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="jump-search" aria-label="Search articles">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+          <span>Search</span>
+        </button>
+        <a href="#manifesto" class="nav-cta">Charter</a>
+      </div>
+    </div>
+
+    <div class="container header-nav-bar">
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#lead">Front Page</a>
+        <a href="#featured">Featured</a>
+        <a href="#feed">Topics</a>
+        <a href="#manifesto">Manifesto</a>
+        <a href="#transparency">Transparency</a>
+      </nav>
+      <div class="nav-tagline mono">
+        <span class="libre-badge">LIBRE · CC BY-SA 4.0</span>
+        <span class="nav-edition-note">Ad-free · Independent</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breaking / Latest Briefs Ticker -->
+  <section class="brief-ticker" aria-label="Latest news briefs">
+    <div class="container ticker-inner">
+      <div class="ticker-label mono">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>LATEST</span>
+      </div>
+      <div class="ticker-viewport" id="ticker-viewport">
+        <ul class="ticker-track" id="ticker-track"></ul>
+      </div>
+      <div class="ticker-controls">
+        <button type="button" class="ticker-btn mono" id="ticker-toggle" aria-pressed="false" aria-label="Pause news ticker">
+          Pause
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <!-- Hero Lead Story + Latest Dispatches Sidebar -->
+    <section class="section hero-section" id="lead" aria-label="Lead story and latest dispatches">
+      <div class="container hero-grid">
+        <article class="lead-story" id="lead-story"></article>
+
+        <aside class="dispatch-rail" aria-labelledby="dispatch-heading">
+          <div class="rail-header">
+            <h2 id="dispatch-heading" class="section-kicker mono">
+              <span class="kicker-rule" aria-hidden="true"></span>
+              DISPATCHES
+            </h2>
+            <span class="mono muted tiny">UTC</span>
+          </div>
+          <ol class="dispatch-list" id="dispatch-list"></ol>
+          <a href="#feed" class="rail-footer-link">
+            <span>Browse all reporting</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Featured Curated Grid -->
+    <section class="section featured-section" id="featured" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker mono">
+              <span class="kicker-rule" aria-hidden="true"></span>
+              EDITOR'S PICKS
+            </p>
+            <h2 id="featured-heading" class="section-title">Featured Reporting</h2>
+          </div>
+          <p class="section-sub">Deep investigations, field dispatches, and long-form essays selected by the desk.</p>
+        </div>
+        <div class="featured-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- Topic-Filtered Article Feed -->
+    <section class="section feed-section" id="feed" aria-labelledby="feed-heading">
+      <div class="container">
+        <div class="section-head feed-head">
+          <div>
+            <p class="section-kicker mono">
+              <span class="kicker-rule" aria-hidden="true"></span>
+              THE ARCHIVE
+            </p>
+            <h2 id="feed-heading" class="section-title">Read by Topic</h2>
+          </div>
+
+          <div class="feed-search-wrap">
+            <label for="search-input" class="visually-hidden">Search stories by title, topic, or author</label>
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+            <input type="search" id="search-input" placeholder="Search headlines, authors, topics…" autocomplete="off" />
+            <button type="button" id="clear-search" class="clear-search" aria-label="Clear search" hidden>&times;</button>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="toolbar" aria-label="Filter articles by topic">
+          <div class="topic-pills" id="topic-pills"></div>
+          <button type="button" class="saved-toggle mono" id="saved-toggle" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 4h12v16l-6-4-6 4V4z" />
+            </svg>
+            <span>Saved (<span id="saved-count">0</span>)</span>
+          </button>
+        </div>
+
+        <div class="feed-status mono" id="feed-status" aria-live="polite"></div>
+
+        <div class="article-feed" id="article-feed"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <p class="empty-title">No stories match your current view.</p>
+          <p class="empty-copy">Try another topic, clear the search query, or browse the full front page.</p>
+          <button type="button" class="btn-outline" id="reset-filters">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Independent Manifesto & Transparency -->
+    <section class="section manifesto-section" id="manifesto" aria-labelledby="manifesto-heading">
+      <div class="container">
+        <div class="manifesto-grid">
+          <div class="manifesto-statement">
+            <p class="section-kicker mono">
+              <span class="kicker-rule" aria-hidden="true"></span>
+              OUR CHARTER
+            </p>
+            <h2 id="manifesto-heading" class="manifesto-title">
+              Journalism that answers only to its readers — <em>never</em> to states, platforms, or ad networks.
+            </h2>
+            <p class="manifesto-body">
+              Meridian is built as a libre public-interest newsroom. Every report we publish is free to read without paywalls, tracking scripts, or behavioral advertising. Our editorial standards, correction logs, and funding sources remain open for public scrutiny.
+            </p>
+            <div class="manifesto-meta mono">
+              <span>EST. 2024</span>
+              <span class="meta-divider" aria-hidden="true">·</span>
+              <span>0 TRACKERS</span>
+              <span class="meta-divider" aria-hidden="true">·</span>
+              <span>OPEN LICENSE</span>
+            </div>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-card">
+              <span class="pillar-num mono">01</span>
+              <h3>Editorial Independence</h3>
+              <p>Reporters hold full editorial control over sourcing, framing, and publication. No sponsor or board member reviews drafts prior to release.</p>
+            </article>
+            <article class="pillar-card">
+              <span class="pillar-num mono">02</span>
+              <h3>Libre &amp; Republishable</h3>
+              <p>Original text is released under CC BY-SA 4.0 so community outlets, translators, and archivists can share and mirror verified reporting freely.</p>
+            </article>
+            <article class="pillar-card">
+              <span class="pillar-num mono">03</span>
+              <h3>Privacy by Architecture</h3>
+              <p>No third-party analytics, no cookies, no cross-site beacons. Even your saved reading list stays solely inside your own browser storage.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Funding Transparency Bar -->
+        <div class="transparency-panel" id="transparency">
+          <div class="transparency-head">
+            <div>
+              <p class="section-kicker mono">
+                <span class="kicker-rule" aria-hidden="true"></span>
+                TRANSPARENCY LEDGER
+              </p>
+              <h3 class="transparency-title">How the newsroom is funded</h3>
+            </div>
+            <span class="mono muted tiny">ANNUAL DISCLOSURE · 2026</span>
+          </div>
+
+          <div class="funding-bar" role="img" aria-label="Funding breakdown: 72 percent reader contributions, 19 percent independent journalism grants, 9 percent libre syndication and print editions">
+            <span class="fund-seg seg-readers" style="width: 72%"></span>
+            <span class="fund-seg seg-grants" style="width: 19%"></span>
+            <span class="fund-seg seg-syndication" style="width: 9%"></span>
+          </div>
+
+          <div class="funding-legend">
+            <div class="legend-item">
+              <span class="legend-swatch seg-readers" aria-hidden="true"></span>
+              <div>
+                <strong class="mono">72%</strong>
+                <span>Reader contributions &amp; micro-patronage</span>
+              </div>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch seg-grants" aria-hidden="true"></span>
+              <div>
+                <strong class="mono">19%</strong>
+                <span>Independent press &amp; open-culture fellowships</span>
+              </div>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch seg-syndication" aria-hidden="true"></span>
+              <div>
+                <strong class="mono">9%</strong>
+                <span>Print anthologies &amp; cooperative syndication</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="transparency-stats">
+            <div class="stat-cell">
+              <span class="stat-value mono">0%</span>
+              <span class="stat-label">Corporate or state ad revenue</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-value mono">100%</span>
+              <span class="stat-label">Public correction log visibility</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-value mono">41</span>
+              <span class="stat-label">Contributing correspondents</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-value mono">12</span>
+              <span class="stat-label">Languages via community mirrors</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand-lockup footer-lockup">
+          <svg class="brand-mark" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+            <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <ellipse cx="16" cy="16" rx="5.5" ry="12.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+            <line x1="3.5" y1="16" x2="28.5" y2="16" stroke="var(--accent)" stroke-width="1.8" />
+            <circle cx="16" cy="16" r="2.2" fill="var(--accent)" />
+          </svg>
+          <span class="brand-wordmark">MERIDIAN</span>
+        </a>
+        <p class="footer-desc">
+          An independent, ad-free editorial platform dedicated to verifiable reporting, lucid analysis, and open publishing.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="mono footer-heading">SECTIONS</h3>
+        <ul>
+          <li><a href="#lead">Front Page</a></li>
+          <li><a href="#featured">Featured Reporting</a></li>
+          <li><a href="#feed">Global Affairs</a></li>
+          <li><a href="#feed">Investigations</a></li>
+          <li><a href="#feed">Tech &amp; Privacy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="mono footer-heading">PRINCIPLES</h3>
+        <ul>
+          <li><a href="#manifesto">Editorial Charter</a></li>
+          <li><a href="#transparency">Funding Ledger</a></li>
+          <li><a href="#manifesto">Correction Policy</a></li>
+          <li><a href="#manifesto">Open License (CC BY-SA)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="mono footer-heading">EDITION</h3>
+        <p class="footer-note">
+          Static, zero-dependency frontend demonstration built with plain HTML, CSS, and JavaScript. No external fonts, trackers, or cookies.
+        </p>
+        <a href="#top" class="back-to-top mono">&uarr; Back to top</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom mono">
+      <span>© 2026 MERIDIAN · SAMPLE EDITORIAL CONTENT</span>
+      <span>PUBLISHED UNDER CC BY-SA 4.0</span>
+    </div>
+  </footer>
+
+  <!-- Distraction-free Story Reader Modal -->
+  <div class="reader-overlay" id="reader-overlay" hidden>
+    <div class="reader-progress" id="reader-progress" aria-hidden="true"></div>
+    <div class="reader-dialog" role="dialog" aria-modal="true" aria-labelledby="reader-title" tabindex="-1">
+      <div class="reader-topbar">
+        <span class="reader-kicker mono" id="reader-kicker"></span>
+        <div class="reader-top-actions">
+          <button type="button" class="icon-btn" id="reader-save-btn" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 4h12v16l-6-4-6 4V4z" />
+            </svg>
+            <span id="reader-save-label">Save</span>
+          </button>
+          <button type="button" class="icon-btn reader-close" id="reader-close" aria-label="Close reader">
+            <span aria-hidden="true">&times;</span>
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="reader-scroll" id="reader-scroll">
+        <div class="reader-article">
+          <h2 class="reader-title" id="reader-title"></h2>
+          <p class="reader-deck" id="reader-deck"></p>
+          <div class="reader-byline mono" id="reader-byline"></div>
+          <figure class="reader-art" id="reader-art"></figure>
+          <div class="reader-body" id="reader-body"></div>
+          <div class="reader-license mono">
+            <span>License: CC BY-SA 4.0 — Free to mirror and translate with attribution.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
